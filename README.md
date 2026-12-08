@@ -7,9 +7,6 @@ Repositorio de GitHub:
 ## 🧭 Índice
 1. [Características del Diseño](#1-características-del-diseño)
 2. [Estructura del Proyecto](#2-estructura-del-proyecto)
-3. [Cómo probar la página en tu computadora](#3-cómo-probar-la-página-en-tu-computadora)
-4. [Cómo agregar o modificar tus proyectos](#4-cómo-agregar-o-modificar-tus-proyectos)
-5. [Cómo subirlo a tu repositorio y publicarlo en GitHub Pages](#5-cómo-subirlo-a-tu-repositorio-y-publicarlo-en-github-pages)
 
 ---
 
