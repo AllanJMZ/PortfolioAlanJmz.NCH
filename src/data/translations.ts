@@ -7,6 +7,8 @@ export type ProjectCategory =
 
 export interface ProjectGalleryItem {
   src: string;
+  mediaType?: 'image' | 'video';
+  thumbLabel?: { es: string; en: string };
   alt: { es: string; en: string };
   caption: { es: string; en: string };
 }
@@ -511,6 +513,279 @@ export const I18N_PROJECTS: ProjectItemI18n[] = [
     },
   },
   {
+    id: 'casa-bonita-web',
+    title: {
+      es: 'Sitio Web Restaurante Mexicano — Casa Bonita',
+      en: 'Mexican Restaurant Web Platform — Casa Bonita',
+    },
+    description: {
+      es: 'Sitio web multipágina y tienda en línea para restaurante de cocina mexicana tradicional sin frameworks externos (HTML5, CSS3 modular y JavaScript ES6+). Incluye menú filtrable de 10 platillos, carrito persistente en localStorage con checkout y folio, reseñas dinámicas con estrellas y galería con lightbox.',
+      en: 'Multi-page website and online ordering platform for a traditional Mexican restaurant built with zero external frameworks (HTML5, modular CSS3, and ES6+ Vanilla JS). Features a searchable 10-dish menu, persistent localStorage cart & checkout with order folio, dynamic star reviews, and a lightbox gallery.',
+    },
+    category: 'Desarrollo Web',
+    focusKind: 'web',
+    tags: ['HTML5', 'CSS3', 'JavaScript ES6+', 'ES Modules', 'LocalStorage', 'GitHub Pages'],
+    coverImage: './casa-bonita-inicio.jpg',
+    coverImageAlt: {
+      es: 'Página de inicio de Casa Bonita Cocina Mexicana mostrando hero principal, propuesta de valor y sección Nuestra Esencia',
+      en: 'Casa Bonita Mexican Kitchen homepage showing hero banner, value proposition highlights, and brand story',
+    },
+    gallery: [
+      {
+        src: './casa-bonita-inicio.jpg',
+        alt: {
+          es: 'Página de inicio de Casa Bonita con hero "Sabores auténticos de México en cada platillo", beneficios de envío gratis y sección Nuestra Esencia',
+          en: 'Casa Bonita homepage featuring the main hero, free delivery highlights, and the restaurant story section',
+        },
+        caption: {
+          es: 'Inicio — hero editorial, barra superior con mini-carrito global, beneficios de servicio (envío gratis desde $200) y sección Nuestra Esencia.',
+          en: 'Homepage — editorial hero, global header with mini-cart badge, free shipping highlights ($200+ MXN), and brand essence section.',
+        },
+      },
+      {
+        src: './casa-bonita-menu.jpg',
+        alt: {
+          es: 'Menú interactivo de Casa Bonita con buscador en tiempo real, filtros por categoría, ordenamiento y botones Añadir al carrito',
+          en: 'Casa Bonita interactive menu with real-time search, category filter pills, sorting, and Add to Cart actions',
+        },
+        caption: {
+          es: 'Nuestro Menú — catálogo de 10 platillos con buscador en vivo, filtros (Platos Fuertes, Antojitos, Entradas), ordenamiento y adición directa al carrito persistente.',
+          en: 'Interactive Menu — 10-dish catalog with live search, category filters (Main Courses, Street Food, Starters), sorting, and one-click cart additions.',
+        },
+      },
+      {
+        src: './casa-bonita-resenas.jpg',
+        alt: {
+          es: 'Sección Reseñas de Casa Bonita con promedio 4.7 estrellas, filtros por calificación y formulario para publicar nuevas reseñas',
+          en: 'Casa Bonita Reviews page displaying 4.7-star average rating, star filters, and an interactive form to publish new reviews',
+        },
+        caption: {
+          es: 'Reseñas dinámicas — promedio automático de calificación (4.7★), filtros por estrellas y formulario interactivo que persiste nuevas reseñas en localStorage.',
+          en: 'Dynamic Reviews — auto-calculated star average (4.7★), rating filters, and an interactive form persisting new diner reviews to localStorage.',
+        },
+      },
+      {
+        src: './casa-bonita-nosotros.jpg',
+        alt: {
+          es: 'Página Sobre Casa Bonita con Misión, Visión, valores del restaurante y acceso a la galería fotográfica',
+          en: 'About Casa Bonita page presenting Mission, Vision, restaurant values, and photo gallery',
+        },
+        caption: {
+          es: 'Nosotros — historia desde 1977, Misión y Visión, pilares de valor (Origen Local, Recetas de Familia, Hospitalidad) y galería interactiva con lightbox.',
+          en: 'About Us — heritage since 1977, Mission & Vision, core values (Local Origin, Family Recipes, Hospitality), and an interactive lightbox gallery.',
+        },
+      },
+      {
+        src: './casa-bonita-contacto.jpg',
+        alt: {
+          es: 'Página Contáctanos de Casa Bonita con tarjeta de ubicación/horarios y formulario validado con contador de 500 caracteres',
+          en: 'Casa Bonita Contact page featuring location/hours card and a validated form with a 500-character counter',
+        },
+        caption: {
+          es: 'Contacto y Reservaciones — datos del restaurante y formulario con validación en vivo de nombre, correo, teléfono, motivo y contador de caracteres (500 máx.).',
+          en: 'Contact & Reservations — restaurant info card alongside a live-validated form for name, email, phone, inquiry reason, and 500-char counter.',
+        },
+      },
+    ],
+    repoUrl: 'https://github.com/AllanJMZ/Proyecto-Final---Casa-Bonita',
+    liveUrl: 'https://allanjmz.github.io/Proyecto-Final---Casa-Bonita/',
+    repoStatus: 'published',
+    featured: true,
+    status: 'Completado',
+    architecture: {
+      summary: {
+        es: 'Aplicación web multipágina construida con HTML5 semántico, CSS3 modular por vista y JavaScript Vanilla (ES Modules sin dependencias externas), con estado compartido en localStorage para carrito, checkout con folio y reseñas, desplegada en GitHub Pages.',
+        en: 'Multi-page web application built with semantic HTML5, view-scoped modular CSS3, and Vanilla JavaScript (zero-dependency ES Modules), featuring shared localStorage persistence for cart, checkout folio generation, and reviews, live on GitHub Pages.',
+      },
+      kpis: {
+        es: [
+          '6 páginas (Inicio, Menú, Nosotros, Reseñas, Contacto, Carrito)',
+          '10 platillos con búsqueda, filtros y ordenamiento',
+          'Carrito + checkout con envío gratis ($200+) y folio',
+          'Reseñas dinámicas + Lightbox + Toasts',
+          '0 frameworks (ES Modules en GitHub Pages)',
+        ],
+        en: [
+          '6 pages (Home, Menu, About, Reviews, Contact, Cart)',
+          '10 dishes with live search, filters & sorting',
+          'Cart + checkout with free delivery ($200+) & folio',
+          'Dynamic reviews + Lightbox + Toasts',
+          'Zero frameworks (ES Modules on GitHub Pages)',
+        ],
+      },
+      layersTitle: {
+        es: 'Arquitectura del proyecto (HTML5 + CSS3 + ES Modules)',
+        en: 'Project Architecture (HTML5 + CSS3 + ES Modules)',
+      },
+      layers: {
+        es: [
+          'index.html y pages/ (menu, nosotros, resenas, contacto, carrito) — Estructura semántica multipágina con rutas relativas compatibles con GitHub Pages',
+          'js/main.js y js/layout.js — Punto de entrada modular e inyección compartida de header, navegación activa y footer',
+          'js/data.js y js/menu.js — Catálogo centralizado de platillos, reseñas iniciales, búsqueda en vivo, filtros y ordenamiento',
+          'js/cart.js — Mini-carrito global persistente en localStorage, ajuste de cantidades, envío gratis desde $200 y checkout con folio #CB-XXXX',
+          'js/reviews.js, js/contact.js y js/ui.js — Cálculo de promedio/reseñas, validación en tiempo real, toasts, scroll-reveal y lightbox',
+          'css/ (base, components y hojas por vista) — Sistema de variables, tipografía, tarjetas y diseño responsivo con menú móvil',
+        ],
+        en: [
+          'index.html & pages/ (menu, nosotros, resenas, contacto, carrito) — Semantic multi-page views with GitHub Pages-safe relative routing',
+          'js/main.js & js/layout.js — Modular entry point plus shared header, active nav indicator, and footer injection',
+          'js/data.js & js/menu.js — Centralized dish catalog, initial reviews, real-time search, category filters, and sorting',
+          'js/cart.js — Global localStorage mini-cart, quantity controls, automatic $200+ free shipping, and checkout confirmation with #CB-XXXX folio',
+          'js/reviews.js, js/contact.js & js/ui.js — Dynamic review ratings, live form validation, toast notifications, scroll-reveal, and lightbox',
+          'css/ (base, components & page-scoped stylesheets) — Design variables, responsive cards, mini-cart styling, and mobile navigation',
+        ],
+      },
+      validationTitle: {
+        es: 'Funcionalidades y decisiones técnicas clave',
+        en: 'Key Features & Technical Decisions',
+      },
+      validationFocus: {
+        es: [
+          'Carrito persistente y checkout completo — Mini-carrito sincronizado en todas las vistas, controles +/−, cálculo automático de envío gratis a partir de $200, validación de pago y generación de folio.',
+          'Catálogo interactivo sin dependencias — Filtrado instantáneo por categoría, búsqueda de platillos y ordenamiento por destacados, precio o nombre usando módulos ES6 nativos.',
+          'Reseñas y comunidad en vivo — Recálculo automático del promedio de estrellas, filtros por calificación y publicación inmediata de nuevas reseñas guardadas en localStorage.',
+          'Experiencia cuidada de punta a punta — Validación en tiempo real en Contacto con contador de 500 caracteres, notificaciones toast, animaciones al scroll y galería con lightbox.',
+        ],
+        en: [
+          'Persistent cart & full checkout flow — Mini-cart synchronized across all pages, +/− quantity controls, automatic $200+ free shipping, payment validation, and confirmation folio.',
+          'Zero-dependency interactive menu — Instant category filtering, dish search, and sorting by featured, price, or name built with native ES6 modules.',
+          'Live diner reviews — Automatic star-average recalculation, rating filter pills, and instant publishing of new reviews persisted in localStorage.',
+          'Polished UX end-to-end — Live Contact form validation with 500-character counter, toast feedback, scroll-reveal transitions, and a photo lightbox gallery.',
+        ],
+      },
+      sampleCommand: 'https://allanjmz.github.io/Proyecto-Final---Casa-Bonita/',
+    },
+  },
+  {
+    id: 'cypress-e2e-saucedemo',
+    title: {
+      es: 'Automatización E2E en SauceDemo con Cypress & POM',
+      en: 'SauceDemo E2E Automation with Cypress & POM',
+    },
+    description: {
+      es: 'Suite E2E de 7 pruebas en 2 specs (Login y Carrito/Checkout) sobre SauceDemo usando Cypress 15 con patrón Page Object Model (POM), fixtures JSON, comandos personalizados (cy.login) e integración continua en GitHub Actions. Incluye videos de ejecución real.',
+      en: '7-test E2E suite across 2 specs (Login and Cart/Checkout) on SauceDemo built with Cypress 15 using Page Object Model (POM), JSON fixtures, custom commands (cy.login), and GitHub Actions CI. Includes real test execution videos.',
+    },
+    category: 'QA Automation',
+    tags: ['Cypress', 'JavaScript', 'POM', 'E2E Testing', 'GitHub Actions'],
+    coverImage: './cypress-results.png',
+    coverImageAlt: {
+      es: 'Salida de terminal de Cypress mostrando 7 de 7 pruebas aprobadas en 7 segundos en checkout-sauce.cy.js y login-sauce.cy.js',
+      en: 'Cypress CLI summary showing 7 out of 7 passing E2E tests in 7 seconds across checkout-sauce.cy.js and login-sauce.cy.js',
+    },
+    gallery: [
+      {
+        src: './cypress-results.png',
+        mediaType: 'image',
+        alt: {
+          es: 'Resumen de ejecución headless de Cypress: 7/7 pruebas aprobadas en 7 segundos (0 fallos)',
+          en: 'Cypress headless run summary: 7/7 passing tests in 7 seconds (0 failures)',
+        },
+        caption: {
+          es: 'Ejecución headless completa — 7/7 pruebas aprobadas en 7 segundos (checkout-sauce.cy.js: 3/3 en 4s y login-sauce.cy.js: 4/4 en 2s).',
+          en: 'Full headless test run — 7/7 passing tests in 7 seconds (checkout-sauce.cy.js: 3/3 in 4s and login-sauce.cy.js: 4/4 in 2s).',
+        },
+      },
+      {
+        src: './cypress-login-sauce.mp4',
+        mediaType: 'video',
+        thumbLabel: {
+          es: 'Login MP4',
+          en: 'Login MP4',
+        },
+        alt: {
+          es: 'Video de ejecución de Cypress para la suite login-sauce.cy.js validando login exitoso, usuario bloqueado, credenciales inválidas y campos vacíos',
+          en: 'Cypress execution video for login-sauce.cy.js verifying valid login, locked user, invalid credentials, and empty form validation',
+        },
+        caption: {
+          es: 'Video de ejecución (login-sauce.cy.js) — 4 casos: inicio de sesión válido (6 productos visibles), usuario bloqueado (locked_out_user), credenciales inválidas y campos vacíos.',
+          en: 'Execution video (login-sauce.cy.js) — 4 test cases: valid login (6 products visible), locked-out user, invalid credentials, and empty fields error handling.',
+        },
+      },
+      {
+        src: './cypress-checkout-sauce.mp4',
+        mediaType: 'video',
+        thumbLabel: {
+          es: 'Checkout MP4',
+          en: 'Checkout MP4',
+        },
+        alt: {
+          es: 'Video de ejecución de Cypress para la suite checkout-sauce.cy.js cubriendo carrito, eliminación de producto y compra completa E2E',
+          en: 'Cypress execution video for checkout-sauce.cy.js covering cart verification, product removal, and full end-to-end checkout flow',
+        },
+        caption: {
+          es: 'Video de ejecución (checkout-sauce.cy.js) — 3 casos: agregar producto y verificar precio/badge en carrito, eliminar producto y completar flujo de compra hasta confirmación final.',
+          en: 'Execution video (checkout-sauce.cy.js) — 3 test cases: adding a product & asserting cart price/badge, removing items, and completing E2E checkout through final confirmation.',
+        },
+      },
+    ],
+    repoUrl: 'https://github.com/AllanJMZ/Cypress_automatizacion',
+    repoStatus: 'published',
+    featured: true,
+    status: 'Completado',
+    architecture: {
+      summary: {
+        es: 'Framework E2E en Cypress 15 + JavaScript estructurado con Page Object Model (4 Page Objects dedicados), selectores estables data-test, fixtures desacoplados y pipeline CI en GitHub Actions con captura automática de evidencia ante fallos.',
+        en: 'Cypress 15 + JavaScript E2E framework built with Page Object Model (4 dedicated Page Objects), resilient data-test selectors, externalized JSON fixtures, and a GitHub Actions CI workflow with automated failure screenshots.',
+      },
+      kpis: {
+        es: [
+          '7 pruebas E2E aprobadas (100%)',
+          '2 specs (Login + Carrito/Checkout)',
+          '7 segundos en modo headless',
+          '4 Page Objects (POM) + cy.login',
+          'CI en GitHub Actions',
+        ],
+        en: [
+          '7 E2E tests passing (100%)',
+          '2 specs (Login + Cart/Checkout)',
+          '7s full headless run',
+          '4 Page Objects (POM) + cy.login',
+          'GitHub Actions CI',
+        ],
+      },
+      layersTitle: {
+        es: 'Arquitectura en capas (Cypress POM)',
+        en: 'Layered Architecture (Cypress POM)',
+      },
+      layers: {
+        es: [
+          'cypress/e2e/ — Specs independientes (login-sauce.cy.js y checkout-sauce.cy.js) con aserciones de negocio claras',
+          'cypress/pages/ — 4 Page Objects (LoginPage, InventoryPage, CartPage y CheckoutPage) encapsulando selectores data-test',
+          'cypress/fixtures/ — Datos desacoplados (users.json y checkout.json) para escenarios positivos y negativos',
+          'cypress/support/commands.js — Comando personalizado cy.login delegando a LoginPage sin duplicar selectores',
+          'cypress.config.js y .github/workflows/cypress.yml — Base URL/viewport centralizados y ejecución CI automática por push/PR',
+        ],
+        en: [
+          'cypress/e2e/ — Independent specs (login-sauce.cy.js & checkout-sauce.cy.js) with readable business assertions',
+          'cypress/pages/ — 4 Page Objects (LoginPage, InventoryPage, CartPage & CheckoutPage) encapsulating data-test locators',
+          'cypress/fixtures/ — Decoupled test data (users.json & checkout.json) for happy-path and negative scenarios',
+          'cypress/support/commands.js — Custom cy.login command delegating to LoginPage without duplicating selectors',
+          'cypress.config.js & .github/workflows/cypress.yml — Centralized baseUrl/viewport plus automated CI runs on push/PR',
+        ],
+      },
+      validationTitle: {
+        es: 'Decisiones técnicas y cobertura QA',
+        en: 'Technical Decisions & QA Coverage',
+      },
+      validationFocus: {
+        es: [
+          'Selectores resilientes por data-test — Toda interacción en los 4 Page Objects apunta a atributos dedicados para evitar fragilidad ante cambios de CSS o textos.',
+          'Reutilización limpia con cy.login — El comando personalizado encapsula el inicio de sesión en beforeEach delegando a LoginPage, manteniendo los specs cortos y mantenibles.',
+          'Aserciones acotadas con .within() — En inventario se valida nombre, precio y botón estrictamente dentro de la tarjeta del producto objetivo.',
+          'Evidencia reproducible y CI continuo — Videos MP4 de la ejecución real en Cypress más pipeline en GitHub Actions con subida automática de capturas si ocurre un fallo.',
+        ],
+        en: [
+          'Resilient data-test locators — Every interaction across the 4 Page Objects targets dedicated test attributes to resist styling or copy refactors.',
+          'Clean reuse via cy.login — Custom Cypress command wraps authentication in beforeEach by delegating directly to LoginPage without duplicating selectors.',
+          'Scoped assertions with .within() — Inventory checks assert product name, price, and add-to-cart action strictly inside the target product card.',
+          'Reproducible evidence & CI — Real MP4 execution videos alongside a GitHub Actions workflow that uploads screenshots automatically on failure.',
+        ],
+      },
+      sampleCommand: 'npm test  # cypress run (7/7 specs passed in 7s)',
+    },
+  },
+  {
     id: 'appium-mobile',
     title: {
       es: 'Framework de Automatización Móvil con Appium',
@@ -882,7 +1157,7 @@ export const I18N_SKILLS = [
       es: 'Automatización & Testing E2E',
       en: 'Automation & E2E Testing',
     },
-    items: ['Playwright (TypeScript)', 'Selenium WebDriver (Java/Python)', 'Appium (Android & iOS)', 'Karate Framework', 'TestNG'],
+    items: ['Playwright (TypeScript) & Cypress (JS)', 'Selenium WebDriver (Java/Python)', 'Appium (Android & iOS)', 'Karate Framework', 'TestNG'],
   },
   {
     category: {
@@ -935,6 +1210,12 @@ export const TRANSLATIONS = {
       bio: 'Ingeniero en Informática (UNAM, título y cédula profesional) con experiencia en QA Automation, liderazgo técnico QA Jr / SDET y Desarrollo Web Full-Stack. Construyo aplicaciones web funcionales con React, TypeScript, Tailwind y Supabase/SQL junto con frameworks escalables de automatización E2E, móvil y APIs.',
       educationLabel: 'Título & Cédula Profesional',
       educationValue: 'Lic. en Informática / Computación (UNAM)',
+      educationBadge: 'SEP / UNAM',
+      credStrip: {
+        degree: 'UNAM · Titulado con Cédula Profesional',
+        istqb: 'ISTQB® CTFL Verificada',
+        certs: '5 Certificaciones Oficiales',
+      },
       emailLabel: 'Correo directo',
       githubLabel: 'GitHub',
       locationLabel: 'Ubicación',
@@ -1000,16 +1281,30 @@ export const TRANSLATIONS = {
       subtitle: 'Stack de desarrollo web moderno, frameworks de automatización, bases de datos y metodologías que aplico para construir software confiable.',
     },
     certifications: {
-      tag: 'Credenciales & Certificaciones',
-      title: 'Certificaciones Oficiales',
-      subtitle: 'Acreditaciones internacionales, respaldo académico oficial y certificaciones técnicas en QA Automation, Cloud y metodologías ágiles.',
+      tag: 'Credenciales & Respaldo Académico',
+      title: 'Título, Cédula & Certificaciones',
+      subtitle: 'Grado universitario con cédula profesional registrada ante la SEP/UNAM y acreditaciones oficiales en QA Automation, ISTQB, Cloud y metodologías ágiles.',
+      summaryBar: {
+        degreeLabel: 'Título & Cédula Oficial',
+        degreeValue: 'UNAM / SEP',
+        verifiedLabel: 'Certificaciones Verificadas',
+        badgesLabel: 'Con Badge Público Verificable',
+      },
       degreeCard: {
         tag: 'Título Universitario & Cédula Oficial',
         title: 'Licenciatura en Informática / Computación',
         institution: 'Universidad Nacional Autónoma de México (UNAM)',
         status: 'Titulado con Cédula Profesional',
         description: 'Grado académico superior oficial con título y cédula profesional registrada ante la Dirección General de Profesiones (SEP / UNAM).',
+        sealTitle: 'Cédula Profesional Registrada',
+        sealSubtitle: 'Dirección General de Profesiones · SEP',
+        highlights: [
+          'Título Universitario Oficial',
+          'Cédula Profesional SEP',
+          'UNAM · Egresado Titulado',
+        ],
       },
+      featuredBadge: 'Destacada',
       verified: 'Verificada',
       pending: 'Pendiente de carga',
       btnView: 'Ver Credencial Oficial',
@@ -1064,6 +1359,12 @@ export const TRANSLATIONS = {
       bio: 'Computer Science graduate (UNAM, licensed B.S.) experienced in QA Automation, QA Lead Jr / SDET, and Full-Stack Web Development. I build functional production web apps using React, TypeScript, Tailwind, and Supabase/SQL alongside scalable E2E, mobile, and API automation frameworks.',
       educationLabel: 'Degree & Professional License',
       educationValue: 'B.S. in Computer Science / IT (UNAM) • Licensed Degree',
+      educationBadge: 'SEP / UNAM',
+      credStrip: {
+        degree: 'UNAM · Licensed B.S. Degree',
+        istqb: 'ISTQB® CTFL Verified',
+        certs: '5 Official Certifications',
+      },
       emailLabel: 'Direct Email',
       githubLabel: 'GitHub',
       locationLabel: 'Location',
@@ -1129,16 +1430,30 @@ export const TRANSLATIONS = {
       subtitle: 'Modern web development stack, test automation frameworks, databases, and engineering practices I use to ship reliable software.',
     },
     certifications: {
-      tag: 'Credentials & Certifications',
-      title: 'Official Certifications',
-      subtitle: 'International accreditations, verified academic degree, and technical certifications in QA Automation, Cloud, and Agile methodologies.',
+      tag: 'Credentials & Academic Degree',
+      title: 'Degree, License & Certifications',
+      subtitle: 'Official university degree with registered SEP/UNAM professional license alongside verified certifications in QA Automation, ISTQB, Cloud, and Agile.',
+      summaryBar: {
+        degreeLabel: 'Official Degree & License',
+        degreeValue: 'UNAM / SEP',
+        verifiedLabel: 'Verified Certifications',
+        badgesLabel: 'Publicly Verifiable Badges',
+      },
       degreeCard: {
         tag: 'University Degree & Professional License',
         title: "Bachelor's Degree in Computer Science / IT",
         institution: 'National Autonomous University of Mexico (UNAM)',
         status: 'Licensed Degree Holder',
         description: 'Official higher education degree with registered professional license issued by the General Directorate of Professions (SEP / UNAM).',
+        sealTitle: 'Registered Professional License',
+        sealSubtitle: 'General Directorate of Professions · SEP',
+        highlights: [
+          'Official University Degree',
+          'SEP Professional License',
+          'UNAM · Licensed Graduate',
+        ],
       },
+      featuredBadge: 'Featured',
       verified: 'Verified',
       pending: 'Pending upload',
       btnView: 'View Official Credential',

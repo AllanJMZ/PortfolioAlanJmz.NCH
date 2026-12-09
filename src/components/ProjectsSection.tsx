@@ -15,6 +15,7 @@ import {
   ChevronRight,
   BarChart3,
   Images,
+  Play,
 } from 'lucide-react';
 import { GithubIcon } from './BrandIcons';
 import { useLanguage } from '../context/LanguageContext';
@@ -325,7 +326,11 @@ export const ProjectsSection = () => {
                         />
                         {project.gallery && project.gallery.length > 1 && (
                           <span className="project-cover-badge">
-                            <Images size={12} aria-hidden="true" />
+                            {project.gallery.some((item) => item.mediaType === 'video') ? (
+                              <Play size={11} aria-hidden="true" />
+                            ) : (
+                              <Images size={12} aria-hidden="true" />
+                            )}
                             <span>{project.gallery.length}</span>
                           </span>
                         )}
@@ -456,11 +461,25 @@ export const ProjectsSection = () => {
                   </div>
 
                   <div className="arch-carousel-stage">
-                    <img
-                      src={selectedProject.gallery[activeSlide].src}
-                      alt={selectedProject.gallery[activeSlide].alt[language]}
-                      className="arch-carousel-img"
-                    />
+                    {selectedProject.gallery[activeSlide].mediaType === 'video' ? (
+                      <video
+                        key={selectedProject.gallery[activeSlide].src}
+                        src={selectedProject.gallery[activeSlide].src}
+                        className="arch-carousel-video"
+                        controls
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        aria-label={selectedProject.gallery[activeSlide].alt[language]}
+                      />
+                    ) : (
+                      <img
+                        src={selectedProject.gallery[activeSlide].src}
+                        alt={selectedProject.gallery[activeSlide].alt[language]}
+                        className="arch-carousel-img"
+                      />
+                    )}
 
                     {selectedProject.gallery.length > 1 && (
                       <>
@@ -512,7 +531,14 @@ export const ProjectsSection = () => {
                           onClick={() => setActiveSlide(idx)}
                           className={`arch-carousel-thumb ${activeSlide === idx ? 'active' : ''}`}
                         >
-                          <img src={item.src} alt="" aria-hidden="true" />
+                          {item.mediaType === 'video' ? (
+                            <span className="arch-carousel-thumb-video" aria-hidden="true">
+                              <Play size={15} />
+                              <span>{item.thumbLabel?.[language] || 'Video'}</span>
+                            </span>
+                          ) : (
+                            <img src={item.src} alt="" aria-hidden="true" />
+                          )}
                         </button>
                       ))}
                     </div>
