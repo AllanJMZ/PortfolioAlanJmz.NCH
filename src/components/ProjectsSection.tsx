@@ -10,8 +10,11 @@ import {
   Layers,
   CheckCircle2,
   Code2,
-  Terminal,
   GitBranch,
+  ChevronLeft,
+  ChevronRight,
+  BarChart3,
+  Images,
 } from 'lucide-react';
 import { GithubIcon } from './BrandIcons';
 import { useLanguage } from '../context/LanguageContext';
@@ -24,7 +27,13 @@ export const ProjectsSection = () => {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<'Todos' | ProjectCategory>('Todos');
-  const [selectedProject, setSelectedProject] = useState<ProjectItemI18n | null>(null);
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  const selectedProject = useMemo(
+    () => I18N_PROJECTS.find((p) => p.id === selectedProjectId) ?? null,
+    [selectedProjectId]
+  );
 
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -33,9 +42,10 @@ export const ProjectsSection = () => {
   const categories: { key: 'Todos' | ProjectCategory; label: string }[] = [
     { key: 'Todos', label: t.categoryAll },
     { key: 'QA Automation', label: t.categoryLabels['QA Automation'] },
+    { key: 'Desarrollo Web', label: t.categoryLabels['Desarrollo Web'] },
+    { key: 'Desarrollo Móvil', label: t.categoryLabels['Desarrollo Móvil'] },
     { key: 'Mobile Testing', label: t.categoryLabels['Mobile Testing'] },
     { key: 'API & Backend', label: t.categoryLabels['API & Backend'] },
-    { key: 'Desarrollo Web', label: t.categoryLabels['Desarrollo Web'] },
   ];
 
   const filteredProjects = useMemo(() => {
@@ -64,11 +74,12 @@ export const ProjectsSection = () => {
 
   const openModal = (project: ProjectItemI18n, triggerEl: HTMLButtonElement) => {
     lastTriggerRef.current = triggerEl;
-    setSelectedProject(project);
+    setActiveSlide(0);
+    setSelectedProjectId(project.id);
   };
 
   const closeModal = () => {
-    setSelectedProject(null);
+    setSelectedProjectId(null);
     requestAnimationFrame(() => {
       lastTriggerRef.current?.focus();
     });
@@ -88,6 +99,18 @@ export const ProjectsSection = () => {
       if (event.key === 'Escape') {
         event.preventDefault();
         closeModal();
+        return;
+      }
+
+      const galleryLen = selectedProject.gallery?.length ?? 0;
+      if (galleryLen > 1 && event.key === 'ArrowRight') {
+        event.preventDefault();
+        setActiveSlide((prev) => (prev + 1) % galleryLen);
+        return;
+      }
+      if (galleryLen > 1 && event.key === 'ArrowLeft') {
+        event.preventDefault();
+        setActiveSlide((prev) => (prev - 1 + galleryLen) % galleryLen);
         return;
       }
 
@@ -257,23 +280,8 @@ export const ProjectsSection = () => {
             </button>
           </div>
         ) : (
-          <div
-            className={`projects-editorial-grid ${
-              filteredProjects.length === 1
-                ? 'cols-1'
-                : filteredProjects.length === 2 || filteredProjects.length === 4
-                  ? 'cols-2'
-                  : 'cols-3'
-            }`}
-          >
+          <div className="projects-editorial-grid">
             {filteredProjects.map((project, index) => {
-              const totalFiltered = filteredProjects.length;
-              const useTwoCols = totalFiltered === 2 || totalFiltered === 4;
-              const desktopSpanFull = !useTwoCols && totalFiltered % 3 === 1 && index === 0;
-              const desktopSpanTwo = !useTwoCols && totalFiltered % 3 === 2 && index === 0;
-              const tabletSpanFull = totalFiltered % 2 === 1 && index === 0;
-              const isWideLead = desktopSpanFull || desktopSpanTwo || totalFiltered === 1;
-
               const visibleTags = project.tags.slice(0, MAX_VISIBLE_CARD_TAGS);
               const hiddenTagsCount = Math.max(0, project.tags.length - MAX_VISIBLE_CARD_TAGS);
               const isPublishedRepo = project.repoStatus === 'published' && Boolean(project.repoUrl);
@@ -285,10 +293,6 @@ export const ProjectsSection = () => {
                 'surface-card',
                 'project-card',
                 isPublishedRepo ? 'project-card-live' : project.featured ? 'project-card-featured' : '',
-                isWideLead ? 'project-card-lead' : '',
-                desktopSpanTwo ? 'project-card-span-2' : '',
-                desktopSpanFull ? 'project-card-span-full' : '',
-                tabletSpanFull ? 'project-card-tablet-lead' : '',
               ]
                 .filter(Boolean)
                 .join(' ');
@@ -306,6 +310,28 @@ export const ProjectsSection = () => {
                       {getStatusBadge(project.status)}
                     </div>
 
+                    {project.coverImage && (
+                      <button
+                        type="button"
+                        onClick={(e) => openModal(project, e.currentTarget)}
+                        className="project-card-cover-btn"
+                        aria-label={`${t.btnArchitecture}: ${project.title[language]}`}
+                      >
+                        <img
+                          src={project.coverImage}
+                          alt={project.coverImageAlt?.[language] || project.title[language]}
+                          className="project-card-cover-img"
+                          loading="lazy"
+                        />
+                        {project.gallery && project.gallery.length > 1 && (
+                          <span className="project-cover-badge">
+                            <Images size={12} aria-hidden="true" />
+                            <span>{project.gallery.length}</span>
+                          </span>
+                        )}
+                      </button>
+                    )}
+
                     <h3 className="project-card-title">{project.title[language]}</h3>
                     <p className="project-card-desc">{project.description[language]}</p>
 
@@ -321,18 +347,7 @@ export const ProjectsSection = () => {
                     </div>
                   </div>
 
-                  <div className={`project-card-aside ${isWideLead ? 'is-lead-aside' : ''}`}>
-                    {isWideLead && (
-                      <div className="project-lead-preview">
-                        <span className="project-lead-caption">
-                          {project.focusKind === 'web' ? t.modalWebCommandTitle : t.modalCommandTitle}
-                        </span>
-                        <code className="project-lead-command">
-                          {project.architecture.sampleCommand}
-                        </code>
-                      </div>
-                    )}
-
+                  <div className="project-card-aside">
                     <div className="project-card-footer">
                       <div className={`project-repo-note ${isPublishedRepo ? 'is-published' : ''}`}>
                         <GitBranch size={13} aria-hidden="true" />
@@ -428,6 +443,99 @@ export const ProjectsSection = () => {
             </div>
 
             <div className="arch-modal-body">
+              {selectedProject.gallery && selectedProject.gallery.length > 0 && (
+                <div className="arch-modal-section arch-carousel-section">
+                  <div className="arch-carousel-header">
+                    <h4 className="arch-modal-section-title">
+                      <Images size={16} aria-hidden="true" />
+                      <span>{t.modalGalleryTitle}</span>
+                    </h4>
+                    <span className="arch-carousel-counter">
+                      {activeSlide + 1} / {selectedProject.gallery.length}
+                    </span>
+                  </div>
+
+                  <div className="arch-carousel-stage">
+                    <img
+                      src={selectedProject.gallery[activeSlide].src}
+                      alt={selectedProject.gallery[activeSlide].alt[language]}
+                      className="arch-carousel-img"
+                    />
+
+                    {selectedProject.gallery.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          className="arch-carousel-nav prev"
+                          onClick={() =>
+                            setActiveSlide(
+                              (prev) =>
+                                (prev - 1 + selectedProject.gallery!.length) %
+                                selectedProject.gallery!.length
+                            )
+                          }
+                          aria-label={t.carouselPrev}
+                          title={t.carouselPrev}
+                        >
+                          <ChevronLeft size={18} />
+                        </button>
+                        <button
+                          type="button"
+                          className="arch-carousel-nav next"
+                          onClick={() =>
+                            setActiveSlide(
+                              (prev) => (prev + 1) % selectedProject.gallery!.length
+                            )
+                          }
+                          aria-label={t.carouselNext}
+                          title={t.carouselNext}
+                        >
+                          <ChevronRight size={18} />
+                        </button>
+                      </>
+                    )}
+                  </div>
+
+                  <p className="arch-carousel-caption">
+                    {selectedProject.gallery[activeSlide].caption[language]}
+                  </p>
+
+                  {selectedProject.gallery.length > 1 && (
+                    <div className="arch-carousel-thumbs" role="tablist" aria-label={t.modalGalleryTitle}>
+                      {selectedProject.gallery.map((item, idx) => (
+                        <button
+                          key={item.src}
+                          type="button"
+                          role="tab"
+                          aria-selected={activeSlide === idx}
+                          aria-label={`${t.carouselGoTo} ${idx + 1}`}
+                          onClick={() => setActiveSlide(idx)}
+                          className={`arch-carousel-thumb ${activeSlide === idx ? 'active' : ''}`}
+                        >
+                          <img src={item.src} alt="" aria-hidden="true" />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {selectedProject.architecture.kpis && (
+                <div className="arch-modal-section">
+                  <h4 className="arch-modal-section-title">
+                    <BarChart3 size={16} aria-hidden="true" />
+                    <span>{t.modalKpisTitle}</span>
+                  </h4>
+                  <div className="arch-kpis-grid">
+                    {selectedProject.architecture.kpis[language].map((kpi) => (
+                      <span key={kpi} className="arch-kpi-chip">
+                        {kpi}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               <p className="arch-modal-summary">
                 {selectedProject.architecture.summary[language]}
               </p>
@@ -443,7 +551,9 @@ export const ProjectsSection = () => {
               <div className="arch-modal-section">
                 <h4 className="arch-modal-section-title">
                   <Layers size={16} aria-hidden="true" />
-                  <span>{t.modalLayersTitle}</span>
+                  <span>
+                    {selectedProject.architecture.layersTitle?.[language] || t.modalLayersTitle}
+                  </span>
                 </h4>
                 <ul className="arch-layers-list">
                   {selectedProject.architecture.layers[language].map(renderLayerItem)}
@@ -458,9 +568,10 @@ export const ProjectsSection = () => {
                     <CheckCircle2 size={16} aria-hidden="true" />
                   )}
                   <span>
-                    {selectedProject.focusKind === 'web'
-                      ? t.modalWebFocusTitle
-                      : t.modalValidationTitle}
+                    {selectedProject.architecture.validationTitle?.[language] ||
+                      (selectedProject.focusKind === 'web'
+                        ? t.modalWebFocusTitle
+                        : t.modalValidationTitle)}
                   </span>
                 </h4>
                 <ul className="arch-validation-list">
@@ -470,25 +581,13 @@ export const ProjectsSection = () => {
                 </ul>
               </div>
 
-              <div className="arch-modal-section">
-                <h4 className="arch-modal-section-title">
-                  <Terminal size={16} aria-hidden="true" />
-                  <span>
-                    {selectedProject.focusKind === 'web'
-                      ? t.modalWebCommandTitle
-                      : t.modalCommandTitle}
-                  </span>
-                </h4>
-                <pre className="arch-code-block">
-                  <code>{selectedProject.architecture.sampleCommand}</code>
-                </pre>
-              </div>
-
               <div className="arch-repo-status">
                 <GitBranch size={16} aria-hidden="true" className="arch-repo-status-icon" />
                 <p>
                   {selectedProject.repoStatus === 'published' && selectedProject.repoUrl
-                    ? t.modalRepoStatusPublished
+                    ? selectedProject.liveUrl
+                      ? t.modalRepoStatusPublished
+                      : t.modalRepoStatusPublishedRepoOnly
                     : t.modalRepoStatusInPrep}
                 </p>
               </div>

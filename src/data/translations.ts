@@ -2,11 +2,21 @@ export type ProjectCategory =
   | 'QA Automation'
   | 'Mobile Testing'
   | 'API & Backend'
-  | 'Desarrollo Web';
+  | 'Desarrollo Web'
+  | 'Desarrollo Móvil';
+
+export interface ProjectGalleryItem {
+  src: string;
+  alt: { es: string; en: string };
+  caption: { es: string; en: string };
+}
 
 export interface ProjectArchitecture {
   summary: { es: string; en: string };
+  kpis?: { es: string[]; en: string[] };
+  layersTitle?: { es: string; en: string };
   layers: { es: string[]; en: string[] };
+  validationTitle?: { es: string; en: string };
   validationFocus: { es: string[]; en: string[] };
   sampleCommand: string;
 }
@@ -18,6 +28,9 @@ export interface ProjectItemI18n {
   category: ProjectCategory;
   focusKind?: 'qa' | 'web';
   tags: string[];
+  coverImage?: string;
+  coverImageAlt?: { es: string; en: string };
+  gallery?: ProjectGalleryItem[];
   repoUrl?: string;
   liveUrl?: string;
   repoStatus: 'in_prep' | 'published';
@@ -57,43 +70,99 @@ export const I18N_PROJECTS: ProjectItemI18n[] = [
       en: 'E2E Framework with Playwright & TypeScript',
     },
     description: {
-      es: 'Arquitectura de automatización de pruebas web con Page Object Model (POM), ejecución paralela, generación automática de reportes HTML e integración CI/CD.',
-      en: 'Web test automation architecture using Page Object Model (POM), parallel execution, automatic HTML report generation, and CI/CD integration.',
+      es: 'Suite E2E de 12 casos en 4 módulos (Auth, Catálogo, Carrito y Checkout) con arquitectura Page Object Model (POM), ejecución paralela en 11.1s, 0% flaky e integración CI en GitHub Actions.',
+      en: '12-case E2E suite across 4 modules (Auth, Catalog, Cart, Checkout) built with Page Object Model (POM), parallel execution in 11.1s, 0% flaky rate, and GitHub Actions CI.',
     },
     category: 'QA Automation',
     tags: ['Playwright', 'TypeScript', 'POM', 'CI/CD', 'GitHub Actions'],
-    repoStatus: 'in_prep',
+    coverImage: './playwright-report-overview.jpg',
+    coverImageAlt: {
+      es: 'Reporte HTML de Playwright mostrando 12 pruebas E2E aprobadas en 11.1 segundos sin fallos ni pruebas flaky',
+      en: 'Playwright HTML report showing 12 passing E2E tests in 11.1 seconds with 0 failures and 0 flaky tests',
+    },
+    gallery: [
+      {
+        src: './playwright-report-overview.jpg',
+        alt: {
+          es: 'Resumen general del reporte HTML de Playwright: 12/12 pruebas aprobadas en 4 módulos en 11.1s',
+          en: 'Playwright HTML report overview: 12/12 passing tests across 4 modules in 11.1s',
+        },
+        caption: {
+          es: 'Resumen de ejecución paralela — 12 casos E2E aprobados (0 fallos, 0% flaky) en 11.1s distribuidos en Auth, Cart, Checkout e Inventory.',
+          en: 'Parallel execution summary — 12 E2E cases passed (0 failed, 0% flaky) in 11.1s across Auth, Cart, Checkout, and Inventory.',
+        },
+      },
+      {
+        src: './playwright-report-steps.jpg',
+        alt: {
+          es: 'Detalle paso a paso del test E2E de checkout validando subtotal, impuestos y total en Playwright',
+          en: 'Step-by-step Playwright trace of the E2E checkout test validating subtotal, tax, and total',
+        },
+        caption: {
+          es: 'Traza granular de pasos en Checkout E2E — validación de carrito, formulario de envío, cálculo de subtotal/impuestos/total y limpieza final en Worker #7.',
+          en: 'Granular step trace in E2E Checkout — validating cart state, shipping form, subtotal/tax/total calculations, and final cleanup on Worker #7.',
+        },
+      },
+    ],
+    repoUrl: 'https://github.com/AllanJMZ/Framework-E2E-con-Playwright-TypeScript',
+    repoStatus: 'published',
     featured: true,
     status: 'Completado',
     architecture: {
       summary: {
-        es: 'Suite modular E2E diseñada para desacoplar selectores, flujos de negocio y aserciones, con trazas y capturas automáticas ante fallos en CI.',
-        en: 'Modular E2E suite designed to decouple selectors, business flows, and assertions, with automatic traces and failure screenshots in CI.',
+        es: 'Framework E2E en Playwright + TypeScript estructurado por capas POM, con inyección de fixtures autenticados, selectores resilientes por data-test y evidencia automática publicada en CI.',
+        en: 'Playwright + TypeScript E2E framework structured in POM layers, featuring authenticated fixture injection, resilient data-test locators, and automated CI failure artifacts.',
+      },
+      kpis: {
+        es: [
+          '12 casos E2E',
+          '4 módulos (Auth, Catálogo, Carrito, Checkout)',
+          '11.1s en paralelo',
+          '0% flaky',
+          'CI en GitHub Actions',
+        ],
+        en: [
+          '12 E2E test cases',
+          '4 modules (Auth, Catalog, Cart, Checkout)',
+          '11.1s parallel run',
+          '0% flaky',
+          'GitHub Actions CI',
+        ],
+      },
+      layersTitle: {
+        es: 'Arquitectura en capas (POM)',
+        en: 'Layered Architecture (POM)',
       },
       layers: {
         es: [
-          'pages/ — Page Objects tipados con localizadores resilientes por rol y data-testid',
-          'fixtures/ — Sesiones autenticadas reutilizables y aislamiento por worker',
-          'tests/ — Suites de humo y regresión paralelizables por etiqueta',
-          '.github/workflows/ — Pipeline CI con publicación de reporte HTML y trace viewer',
+          'tests/ — especificaciones limpias y legibles',
+          'src/fixtures/pomFixtures.ts — inyección de Page Objects + sesión autenticada',
+          'src/pages/ y components/HeaderComponent.ts — encapsulación de locators y acciones',
+          'src/data/testData.ts — datos tipados',
         ],
         en: [
-          'pages/ — Typed Page Objects with resilient role-based and data-testid locators',
-          'fixtures/ — Reusable authenticated sessions and per-worker state isolation',
-          'tests/ — Tag-driven smoke and regression suites running in parallel',
-          '.github/workflows/ — CI pipeline publishing HTML reports and trace artifacts',
+          'tests/ — clean, readable E2E specifications',
+          'src/fixtures/pomFixtures.ts — Page Object injection + authenticated session fixture',
+          'src/pages/ & components/HeaderComponent.ts — locator and action encapsulation',
+          'src/data/testData.ts — strictly typed test data',
         ],
+      },
+      validationTitle: {
+        es: 'Decisiones técnicas que demuestran criterio QA',
+        en: 'Technical Decisions Demonstrating QA Craft',
       },
       validationFocus: {
         es: [
-          'Auto-esperas sin sleeps fijos para reducir falsos positivos (flaky tests)',
-          'Cobertura cross-browser (Chromium, Firefox, WebKit) y viewport móvil',
-          'Interceptación de red y validación de respuestas HTTP críticas durante flujos UI',
+          'Identificadores estables (data-test) — Los botones y campos se ubican con etiquetas dedicadas para pruebas, evitando que los tests se rompan si cambia el diseño visual o los textos.',
+          'Inicio de sesión reutilizable (authenticatedInventoryPage) — La sesión autenticada se prepara y reutiliza para no repetir el login en cada caso, haciendo la suite más rápida y limpia.',
+          'Búsqueda acotada por sección (ProductDetailPage) — Al entrar al detalle de un producto, las validaciones buscan únicamente dentro de esa vista para evitar errores de sincronización cuando la pantalla cambia en React.',
+          'Evidencia automática ante fallos — Si algún test llega a fallar, se guardan capturas, video, historial paso a paso y un reporte HTML descargable directamente desde GitHub Actions.',
         ],
         en: [
-          'Auto-waiting assertions without fixed sleeps to prevent flaky tests',
-          'Cross-browser coverage (Chromium, Firefox, WebKit) and mobile viewports',
-          'Network interception and critical HTTP status assertions during UI flows',
+          'Stable test identifiers (data-test) — Buttons and fields use dedicated test attributes so tests keep passing even when visual styling or copy changes.',
+          'Reusable authenticated session (authenticatedInventoryPage) — Login state is prepared and reused to avoid repeating login steps in every case, keeping the suite fast and clean.',
+          'Section-scoped lookups (ProductDetailPage) — Product detail checks search strictly inside the detail container to prevent timing glitches during dynamic React screen transitions.',
+          'Automatic failure evidence — If a test fails, screenshots, video, step-by-step traces, and an HTML report are automatically saved and downloadable from GitHub Actions.',
         ],
       },
       sampleCommand: 'npx playwright test --project=chromium --workers=4',
@@ -112,6 +181,57 @@ export const I18N_PROJECTS: ProjectItemI18n[] = [
     category: 'Desarrollo Web',
     focusKind: 'web',
     tags: ['React 19', 'TypeScript', 'Supabase', 'Tailwind CSS', 'Vite', 'Vercel'],
+    coverImage: './magicalexa-admin-products.jpg',
+    coverImageAlt: {
+      es: 'Panel de administración de MagicCalexa Shop mostrando métricas en vivo, podio de productos más vistos y catálogo editable',
+      en: 'MagicCalexa Shop admin dashboard showing live product view metrics, Top-5 podium, and editable catalog',
+    },
+    gallery: [
+      {
+        src: './magicalexa-admin-products.jpg',
+        alt: {
+          es: 'Panel de administración de productos y podio de los más vistos en vivo en MagicCalexa Shop',
+          en: 'Products management panel and live most-viewed podium in MagicCalexa Shop',
+        },
+        caption: {
+          es: 'Panel /admin de Productos — métricas en vivo con podio Top 5 de productos más vistos, filtros de ordenamiento y acciones rápidas de edición y carga masiva.',
+          en: 'Products /admin panel — live analytics with Top-5 most-viewed podium, sorting filters, and quick CRUD/bulk import actions.',
+        },
+      },
+      {
+        src: './magicalexa-admin-bulk.jpg',
+        alt: {
+          es: 'Módulo de carga masiva de productos por CSV/Excel con control de duplicados en MagicCalexa Shop',
+          en: 'Bulk product import module via CSV/Excel with duplicate handling strategies in MagicCalexa Shop',
+        },
+        caption: {
+          es: 'Carga Masiva de Productos — importación desde Excel/CSV con plantilla descargable, detección inteligente de duplicados (actualizar, omitir o crear) y creación automática de categorías.',
+          en: 'Bulk Product Import — Excel/CSV import with downloadable template, smart duplicate handling (update, skip, or create), and automatic category creation.',
+        },
+      },
+      {
+        src: './magicalexa-admin-carousel.jpg',
+        alt: {
+          es: 'Selector de artículos destacados para el carrusel de inicio en MagicCalexa Shop',
+          en: 'Featured items selector for the homepage carousel in MagicCalexa Shop',
+        },
+        caption: {
+          es: 'Carrusel de Inicio — selección visual de hasta 10 productos destacados para la página principal con atajos rápidos.',
+          en: 'Homepage Carousel — visual curation of up to 10 featured products for the storefront landing page with quick selection actions.',
+        },
+      },
+      {
+        src: './magicalexa-admin-theme.jpg',
+        alt: {
+          es: 'Configuración de fondo de tienda, banner superior bilingüe e imagen de colección de temporada con Supabase Storage',
+          en: 'Store background, bilingual top banner, and seasonal collection hero configuration backed by Supabase Storage',
+        },
+        caption: {
+          es: 'Personalización en vivo — carga de fondo de tienda, banner promocional bilingüe (ES/EN) e imagen de colección de temporada almacenados en Supabase Storage.',
+          en: 'Live Storefront Customization — custom background upload, bilingual promotional banner (ES/EN), and seasonal collection hero backed by Supabase Storage.',
+        },
+      },
+    ],
     repoUrl: 'https://github.com/AllanJMZ/MagicAlexa',
     liveUrl: 'https://magic-alexa.vercel.app',
     repoStatus: 'published',
@@ -152,6 +272,245 @@ export const I18N_PROJECTS: ProjectItemI18n[] = [
     },
   },
   {
+    id: 'screenglass-dragonglass',
+    title: {
+      es: 'DragonGlass (Screenglass) — Reflejo y Control Android a PC',
+      en: 'DragonGlass (Screenglass) — Android-to-PC Mirroring & Control App',
+    },
+    description: {
+      es: 'Aplicación de escritorio gratuita y open-source para reflejar y controlar teléfonos Android desde Windows en tiempo real (1080p a 60 FPS) por USB o Wi-Fi, con soporte multipantalla, capturas al portapapeles y grabación MP4/MKV sin sobrecargar la CPU.',
+      en: 'Free, open-source desktop application to mirror and control Android phones from Windows in real time (1080p @ 60 FPS) over USB or Wi-Fi, featuring multi-device windows, clipboard screenshots, and low-CPU MP4/MKV recording.',
+    },
+    category: 'Desarrollo Móvil',
+    focusKind: 'web',
+    tags: ['Python', 'Kotlin', 'PySide6', 'Android', 'ADB', 'H.264'],
+    coverImage: './screenglass-preview.jpg',
+    coverImageAlt: {
+      es: 'Aplicación DragonGlass (Screenglass) reflejando en vivo un teléfono Samsung por Wi-Fi a 56 FPS en Windows con barra de controles',
+      en: 'DragonGlass (Screenglass) desktop app mirroring a Samsung Android phone live over Wi-Fi at 56 FPS on Windows with floating controls',
+    },
+    gallery: [
+      {
+        src: './screenglass-preview.jpg',
+        alt: {
+          es: 'Hub multipantalla de DragonGlass junto a la ventana flotante de un Samsung SM-S721B reflejado en tiempo real por Wi-Fi',
+          en: 'DragonGlass multi-device hub alongside a floating window mirroring a Samsung SM-S721B over Wi-Fi in real time',
+        },
+        caption: {
+          es: 'DragonGlass en ejecución — hub de dispositivos con auto-proyección USB y ventana flotante en vivo por Wi-Fi (~60 FPS) con controles de grabación MP4, captura, volumen, fijar encima y navegación Android.',
+          en: 'DragonGlass in action — multi-device hub with USB auto-mirroring and live Wi-Fi floating window (~60 FPS) featuring MP4 recording, screenshot, volume, pin-on-top, and Android navigation controls.',
+        },
+      },
+      {
+        src: './screenglass-android-app.png',
+        alt: {
+          es: 'Aplicación Android de DragonGlass en Kotlin con selección de conexión Wi-Fi/IP, Cable USB (ADB) o Bluetooth y control con mouse activo',
+          en: 'DragonGlass Kotlin Android app showing Wi-Fi/IP, USB Cable (ADB), and Bluetooth connection modes with active mouse control',
+        },
+        caption: {
+          es: 'App cliente Android en Kotlin — selector de modo (Wi-Fi / IP, Cable USB ADB o Bluetooth), activación del servicio de Accesibilidad para control con mouse y estado de transmisión en vivo (1072×2336).',
+          en: 'Kotlin Android client app — connection mode selector (Wi-Fi / IP, USB ADB, or Bluetooth), Accessibility service toggle for mouse control, and live streaming status (1072×2336).',
+        },
+      },
+    ],
+    repoUrl: 'https://github.com/AllanJMZ/Screenglass',
+    repoStatus: 'published',
+    featured: true,
+    status: 'Completado',
+    architecture: {
+      summary: {
+        es: 'Sistema cliente-servidor Android (Kotlin) ↔ Windows (Python + PySide6 + PyAV) diseñado con protocolo binario propio, decodificación H.264 de baja latencia e inyección táctil directa por USB o red local.',
+        en: 'Android (Kotlin) ↔ Windows (Python + PySide6 + PyAV) client-server mirroring system built with a custom binary protocol, low-latency H.264 decoding, and direct touch control over USB or local Wi-Fi.',
+      },
+      kpis: {
+        es: [
+          '1080p @ 60 FPS',
+          'USB sin abrir app + Wi-Fi',
+          'Control táctil < 5 ms',
+          'Multipantalla en Windows',
+          'Grabación MP4/MKV sin recodificar',
+        ],
+        en: [
+          '1080p @ 60 FPS',
+          'App-less USB + Wi-Fi',
+          'Touch control < 5 ms',
+          'Multi-device Windows hub',
+          'Zero-reencode MP4/MKV recording',
+        ],
+      },
+      layersTitle: {
+        es: 'Arquitectura del repositorio (Android + PC)',
+        en: 'Repository Architecture (Android + PC)',
+      },
+      layers: {
+        es: [
+          'android/ — Cliente Android y motor USB en Kotlin (MediaCodec H.264, MediaProjection, InputManager y DiscoveryBeacon UDP)',
+          'pc/screenglass/ui/ — Interfaz de escritorio Windows en Python + PySide6 con hub multipantalla, ventanas flotantes y tema oscuro',
+          'pc/screenglass/media/ — Decodificador H.264 de baja latencia y grabador MP4/MKV con PyAV sin recodificación',
+          'pc/screenglass/transport/ — Servidores TCP/Bluetooth, automatización ADB y protocolo binario compartido (docs/protocol.md)',
+          '.github/workflows/release.yml — Empaquetado portable de DragonGlass.exe con PyInstaller y releases reproducibles',
+        ],
+        en: [
+          'android/ — Kotlin Android client & USB engine (MediaCodec H.264, MediaProjection, InputManager, and UDP DiscoveryBeacon)',
+          'pc/screenglass/ui/ — Windows desktop UI in Python + PySide6 with multi-device hub, floating windows, and dark theme',
+          'pc/screenglass/media/ — Low-latency H.264 decoder and zero-reencode MP4/MKV recorder powered by PyAV',
+          'pc/screenglass/transport/ — TCP/Bluetooth servers, ADB helpers, and shared binary protocol (docs/protocol.md)',
+          '.github/workflows/release.yml — Portable DragonGlass.exe packaging with PyInstaller and reproducible GitHub releases',
+        ],
+      },
+      validationTitle: {
+        es: 'Funcionalidades y decisiones clave',
+        en: 'Key Features & Engineering Highlights',
+      },
+      validationFocus: {
+        es: [
+          'Conexión USB inmediata sin abrir apps — Al conectar el teléfono por cable, el motor propio en Kotlin proyecta la pantalla automáticamente con baja latencia y respuesta táctil instantánea.',
+          'Modo Wi-Fi con detección automática — Encuentra el teléfono en la misma red local sin configuraciones manuales y permite controlarlo directamente con el mouse y teclado de la PC.',
+          'Multipantalla con controles rápidos — Abre uno o varios dispositivos en ventanas flotantes independientes con botones para grabar, copiar capturas al portapapeles (Ctrl+C), ajustar volumen o fijar siempre encima.',
+          'Grabación ligera sin pérdida de calidad — Guarda el flujo de video H.264 directo a MP4 fragmentado (resistente a desconexiones) o MKV consumiendo muy poca CPU.',
+        ],
+        en: [
+          'Plug-and-play USB mirroring — Connecting a phone via USB automatically projects its screen via a custom Kotlin engine with low latency and instant touch response.',
+          'Auto-discovered Wi-Fi mode — Detects phones on the local network automatically with no manual setup and lets you control them using your PC mouse and keyboard.',
+          'Multi-device hub with quick controls — Opens one or more phones in independent floating windows with one-click recording, clipboard screenshots (Ctrl+C), volume, and always-on-top controls.',
+          'Lightweight lossless recording — Remuxes the H.264 stream directly into crash-safe fragmented MP4 or MKV files with minimal CPU overhead.',
+        ],
+      },
+      sampleCommand: 'python -m screenglass',
+    },
+  },
+  {
+    id: 'servicios-dentales-web',
+    title: {
+      es: 'Sitio Web Clínica de Servicios Dentales',
+      en: 'Dental Clinic Services Web Platform',
+    },
+    description: {
+      es: 'Sitio web multipágina para clínica dental construido sin frameworks externos con HTML5, CSS3/SCSS y JavaScript Vanilla modular (ES Modules). Incluye catálogo de 7 tratamientos con buscador y filtros, blog informativo y formulario de citas con preselección automática y borrador en localStorage.',
+      en: 'Multi-page dental clinic website built without external frameworks using HTML5, CSS3/SCSS, and modular Vanilla JavaScript (ES Modules). Features a 7-treatment searchable catalog, filterable dental blog, and an appointment form with automatic service pre-selection and localStorage draft recovery.',
+    },
+    category: 'Desarrollo Web',
+    focusKind: 'web',
+    tags: ['HTML5', 'CSS3 / SCSS', 'JavaScript ES6+', 'ES Modules', 'LocalStorage', 'GitHub Pages'],
+    coverImage: './dental-servicios.jpg',
+    coverImageAlt: {
+      es: 'Catálogo interactivo de Nuestros Servicios Dentales con buscador, filtros por categoría y tarjetas de tratamientos',
+      en: 'Interactive Dental Services catalog with live search, category filter pills, and treatment cards',
+    },
+    gallery: [
+      {
+        src: './dental-servicios.jpg',
+        alt: {
+          es: 'Catálogo de 7 tratamientos dentales con buscador y filtros (Preventiva, Rehabilitación, Estética y Cirugía)',
+          en: 'Catalog of 7 dental treatments with search bar and category filters (Preventive, Rehabilitation, Aesthetic, Surgery)',
+        },
+        caption: {
+          es: 'Catálogo de Servicios — 7 tratamientos con buscador en tiempo real, filtros por especialidad (Preventiva, Rehabilitación, Estética y Cirugía), costos, tiempo de recuperación y botón directo para agendar.',
+          en: 'Services Catalog — 7 treatments with real-time search, specialty filters (Preventive, Rehabilitation, Aesthetic, Surgery), pricing, recovery times, and direct booking actions.',
+        },
+      },
+      {
+        src: './dental-inicio.jpg',
+        alt: {
+          es: 'Página de inicio del sitio Servicios Dentales mostrando tratamientos destacados con precios y enlace para agendar',
+          en: 'Dental Services homepage highlighting featured treatments with pricing and booking links',
+        },
+        caption: {
+          es: 'Página de Inicio — vista rápida de tratamientos destacados (Limpieza dental, Caries y Prótesis) con enlaces directos que preseleccionan el servicio en el formulario de contacto.',
+          en: 'Homepage — featured treatments overview (Dental Cleaning, Cavities, Prosthetics) with direct booking links that pre-select the treatment on the contact form.',
+        },
+      },
+      {
+        src: './dental-blog.jpg',
+        alt: {
+          es: 'Sección Nuestro Blog con buscador, filtros de Higiene y Estética y artículos educativos de cuidado dental',
+          en: 'Dental Blog section with search input, Hygiene and Aesthetics filters, and educational articles',
+        },
+        caption: {
+          es: 'Blog educativo — artículos de cuidado e higiene dental con tiempo de lectura, buscador interno, filtros por tema (Higiene y Estética) y vista de lectura completa.',
+          en: 'Educational Blog — dental care articles with reading time metadata, search bar, topic filters (Hygiene & Aesthetics), and full-article reader.',
+        },
+      },
+      {
+        src: './dental-contacto.png',
+        alt: {
+          es: 'Formulario de contacto y agenda de consulta con selector dinámico de servicio y validación en tiempo real',
+          en: 'Appointment & contact form with dynamic service selector and real-time validation',
+        },
+        caption: {
+          es: 'Formulario de Contacto — selector poblado dinámicamente desde el catálogo, preselección automática vía URL, validación en vivo y guardado de borrador en localStorage.',
+          en: 'Contact Form — dynamically populated service selector, automatic URL pre-selection, real-time validation, and automatic localStorage draft persistence.',
+        },
+      },
+    ],
+    repoUrl: 'https://github.com/AllanJMZ/Servicios-Dentales',
+    liveUrl: 'https://allanjmz.github.io/Servicios-Dentales/index.html',
+    repoStatus: 'published',
+    featured: true,
+    status: 'Completado',
+    architecture: {
+      summary: {
+        es: 'Sitio web estático y ligero desarrollado con HTML5 semántico, hojas de estilo dedicadas en CSS3/SCSS y JavaScript Vanilla moderno (ES Modules + verificación de tipos con @ts-check e importaciones dinámicas por página), desplegado en GitHub Pages.',
+        en: 'Lightweight static website built with semantic HTML5, modular CSS3/SCSS stylesheets, and modern Vanilla JavaScript (ES Modules + @ts-check JSDoc typing and per-page dynamic imports), deployed live on GitHub Pages.',
+      },
+      kpis: {
+        es: [
+          '5 páginas (Inicio, Nosotros, Servicios, Blog, Contacto)',
+          '7 tratamientos filtrables',
+          '0 frameworks (Vanilla JS + ES Modules)',
+          'Validación en vivo + borrador localStorage',
+          'Publicado en GitHub Pages',
+        ],
+        en: [
+          '5 pages (Home, About, Services, Blog, Contact)',
+          '7 filterable treatments',
+          'Zero frameworks (Vanilla JS + ES Modules)',
+          'Live validation + localStorage draft',
+          'Live on GitHub Pages',
+        ],
+      },
+      layersTitle: {
+        es: 'Arquitectura del sitio (HTML5 + CSS3/SCSS + JS Modular)',
+        en: 'Site Architecture (HTML5 + CSS3/SCSS + Modular JS)',
+      },
+      layers: {
+        es: [
+          'index.html, nosotros.html, servicios.html, blog.html y contacto.html — Vistas semánticas multipágina sin dependencias externas',
+          'js/main.js y js/components/layout.js — Punto de entrada con carga dinámica (import()) por página y barra/pie compartidos',
+          'js/data/services.js y js/data/blog.js — Fuente única de datos para los 7 tratamientos y artículos del blog',
+          'js/pages/ (home, servicios, blog, contacto) — Lógica modular con @ts-check para búsqueda, filtros, validación y borradores',
+          'css/ (style, Servicios, blog, contacto, nosotros + Flaticon/IcoFont) — Estilos por vista e iconografía dedicada',
+        ],
+        en: [
+          'index.html, nosotros.html, servicios.html, blog.html & contacto.html — Semantic multi-page views with zero external runtime dependencies',
+          'js/main.js & js/components/layout.js — Entry point using dynamic per-page import() loading and shared navbar/footer layout',
+          'js/data/services.js & js/data/blog.js — Single source of truth for all 7 dental treatments and blog articles',
+          'js/pages/ (home, servicios, blog, contacto) — Modular @ts-check controllers handling search, filters, validation, and drafts',
+          'css/ (style, Servicios, blog, contacto, nosotros + Flaticon/IcoFont) — Page-scoped stylesheets and dedicated icon packs',
+        ],
+      },
+      validationTitle: {
+        es: 'Funcionalidades y decisiones técnicas clave',
+        en: 'Key Features & Technical Decisions',
+      },
+      validationFocus: {
+        es: [
+          'Sin frameworks pesados ni bundler — Funciona directamente en el navegador con ES Modules nativos, logrando carga instantánea y mantenimiento sencillo.',
+          'Carga bajo demanda por vista — Cada página solo descarga el módulo JavaScript que necesita mediante import() dinámico según data-page.',
+          'Flujo inteligente para agendar cita — Al pulsar "Agendar" en cualquier tratamiento, el formulario de contacto abre con ese servicio ya preseleccionado desde la URL.',
+          'Experiencia segura al llenar el formulario — Valida campos en tiempo real y respalda automáticamente lo que escribe el paciente en localStorage para no perder su mensaje.',
+        ],
+        en: [
+          'Zero heavy frameworks or build step — Runs natively in the browser via standard ES Modules for fast load times and clean maintainability.',
+          'On-demand per-page code loading — Each page dynamically imports only its own JavaScript controller based on its data-page attribute.',
+          'Smart appointment booking flow — Clicking "Book" on any treatment card automatically pre-selects that service via URL parameters in the contact form.',
+          'Resilient form experience — Validates inputs in real time and automatically backs up form drafts in localStorage so visitors never lose their message.',
+        ],
+      },
+      sampleCommand: 'https://allanjmz.github.io/Servicios-Dentales/index.html',
+    },
+  },
+  {
     id: 'appium-mobile',
     title: {
       es: 'Framework de Automatización Móvil con Appium',
@@ -163,7 +522,8 @@ export const I18N_PROJECTS: ProjectItemI18n[] = [
     },
     category: 'Mobile Testing',
     tags: ['Appium', 'Android/iOS', 'Java', 'Logcat', 'Mobile E2E'],
-    repoStatus: 'in_prep',
+    repoUrl: 'https://github.com/AllanJMZ/Framework-E2E-con-Playwright-TypeScript',
+    repoStatus: 'published',
     featured: true,
     status: 'Completado',
     architecture: {
@@ -212,7 +572,8 @@ export const I18N_PROJECTS: ProjectItemI18n[] = [
     },
     category: 'API & Backend',
     tags: ['Postman', 'Karate Framework', 'REST APIs', 'SQL', 'JSON Schema'],
-    repoStatus: 'in_prep',
+    repoUrl: 'https://github.com/AllanJMZ/Framework-E2E-con-Playwright-TypeScript',
+    repoStatus: 'published',
     featured: true,
     status: 'Completado',
     architecture: {
@@ -596,6 +957,7 @@ export const TRANSLATIONS = {
         'Mobile Testing': 'Mobile Testing',
         'API & Backend': 'API & Backend',
         'Desarrollo Web': 'Desarrollo Web',
+        'Desarrollo Móvil': 'Desarrollo Móvil & PC',
       } as Record<ProjectCategory, string>,
       showing: 'Mostrando',
       of: 'de',
@@ -614,13 +976,19 @@ export const TRANSLATIONS = {
       statusUpcoming: '⏳ Próximamente',
       modalTitleLabel: 'Inspección de arquitectura',
       modalWebTitleLabel: 'Arquitectura de desarrollo web',
+      modalKpisTitle: 'Métricas rápidas (KPIs)',
+      modalGalleryTitle: 'Evidencias y reportes',
       modalLayersTitle: 'Estructura y capas clave',
       modalValidationTitle: 'Cobertura y criterios QA',
       modalWebFocusTitle: 'Funcionalidades y arquitectura web',
       modalCommandTitle: 'Ejecución representativa',
       modalWebCommandTitle: 'Build & despliegue',
+      carouselPrev: 'Imagen anterior',
+      carouselNext: 'Imagen siguiente',
+      carouselGoTo: 'Ver imagen',
       modalRepoStatusInPrep: 'Repositorio público individual en preparación; puedes explorar el perfil general en GitHub mientras se publica.',
       modalRepoStatusPublished: 'Código fuente público disponible en GitHub y despliegue funcional activo en producción.',
+      modalRepoStatusPublishedRepoOnly: 'Código fuente público disponible directamente en GitHub.',
       modalGithubProfile: 'Explorar GitHub de Allan',
       modalRepoOpen: 'Abrir repositorio en GitHub',
       modalLiveDemoOpen: 'Ver sitio en vivo',
@@ -718,6 +1086,7 @@ export const TRANSLATIONS = {
         'Mobile Testing': 'Mobile Testing',
         'API & Backend': 'API & Backend',
         'Desarrollo Web': 'Web Development',
+        'Desarrollo Móvil': 'Mobile & PC Dev',
       } as Record<ProjectCategory, string>,
       showing: 'Showing',
       of: 'of',
@@ -736,13 +1105,19 @@ export const TRANSLATIONS = {
       statusUpcoming: '⏳ Coming Soon',
       modalTitleLabel: 'Architecture inspection',
       modalWebTitleLabel: 'Web architecture & product',
+      modalKpisTitle: 'Quick Metrics (KPIs)',
+      modalGalleryTitle: 'Evidence & Reports',
       modalLayersTitle: 'Key structure & layers',
       modalValidationTitle: 'QA coverage & assertions',
       modalWebFocusTitle: 'Key web engineering features',
       modalCommandTitle: 'Representative execution',
       modalWebCommandTitle: 'Build & deployment',
+      carouselPrev: 'Previous image',
+      carouselNext: 'Next image',
+      carouselGoTo: 'View image',
       modalRepoStatusInPrep: 'Standalone public repository is in preparation; explore the general GitHub profile in the meantime.',
       modalRepoStatusPublished: 'Public source code available on GitHub along with an active production deployment.',
+      modalRepoStatusPublishedRepoOnly: 'Public source code available directly on GitHub.',
       modalGithubProfile: "Explore Allan's GitHub",
       modalRepoOpen: 'Open repository on GitHub',
       modalLiveDemoOpen: 'Open live site',
